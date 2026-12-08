@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Estação Meteorológica</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -12,19 +13,26 @@
         
         <h2>Temperatura</h2>
         <p>Temperatura: <span id="temperatura">--</span></p>
+        <canvas id="grafico_temp"></canvas>
         
         <h2>Pressão</h2>
         <p>Pressão: <span id="pressao">--</span></p>
+        <canvas id="grafico_pressao"></canvas>
         
         <h2>Umidade</h2>
         <p>Umidade: <span id="umidade">--</span></p>
+        <canvas id="grafico_umidade"></canvas>
 
         <h2>Vento</h2>
         <p>Intensidade: <span id="int_vento">--</span></p>  
+        <canvas id="grafico_intensidade"></canvas>
+
         <p>Direção: <span id="dir_vento">--</span></p>
+        <canvas id="grafico_direcao"></canvas>
 
         <h2>Chuva</h2>
         <p>Quantidade: <span id="chuva">--</span></p>  
+        <canvas id="grafico_chuva"></canvas>
 
         <footer><p>Última atualização: <span id="data">--</span></p></footer>
     </article>

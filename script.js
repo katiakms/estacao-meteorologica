@@ -1,66 +1,48 @@
 const INTERVALO = 3000;
+const MAXIMO = 20;
 
-function atualizarTemperatura() {
-  let temperatura = 20 + Math.random() * 10;
-
-  const campo = document.getElementById("temperatura");
-  campo.textContent = temperatura.toFixed(1) + " °C";
+function criarGrafico(id, titulo) {
+  return new Chart(document.getElementById(id), {
+    type: "line",
+    data: { labels: [], datasets: [{ label: titulo, data: [] }] }
+  });
 }
 
-function atualizarPressao() {
-  let pressao = 1000 + Math.random() * 50;
+const graficoTemp = criarGrafico("grafico_temp", "Temperatura (°C)");
+const graficoPressao = criarGrafico("grafico_pressao", "Pressão (hPa)");
+const graficoUmidade = criarGrafico("grafico_umidade", "Umidade (%)");
+const graficoIntensidade = criarGrafico("grafico_intensidade", "Intensidade do vento (m/s)");
+const graficoDirecao = criarGrafico("grafico_direcao", "Direção do vento (°)");
+const graficoChuva = criarGrafico("grafico_chuva", "Precipitação (mm)");
 
-  const campo = document.getElementById("pressao");
-  campo.textContent = pressao.toFixed(1) + " hPa";
+// escreve o valor na tela e coloca no gráfico
+function mostrar(id, valor, casas, unidade, grafico, hora) {
+  const texto = valor.toFixed(casas);
+  document.getElementById(id).textContent = texto + unidade;
+
+  grafico.data.labels.push(hora);
+  grafico.data.datasets[0].data.push(Number(texto));
+
+  if (grafico.data.labels.length > MAXIMO) {
+    grafico.data.labels.shift();
+    grafico.data.datasets[0].data.shift();
+  }
+  grafico.update();
 }
 
-function atualizarUmidade() {
-  let umidade = 40 + Math.random() * 20;
+function atualizarTudo() {
+  const agora = new Date();
+  const hora = agora.toLocaleTimeString("pt-BR");
 
-  const campo = document.getElementById("umidade");
-  campo.textContent = umidade.toFixed(1) + " %";
+  mostrar("temperatura", 20 + Math.random() * 10, 1, " °C", graficoTemp, hora);
+  mostrar("pressao", 1000 + Math.random() * 50, 1, " hPa", graficoPressao, hora);
+  mostrar("umidade", 40 + Math.random() * 20, 1, " %", graficoUmidade, hora);
+  mostrar("int_vento", Math.random() * 10, 1, " m/s", graficoIntensidade, hora);
+  mostrar("dir_vento", Math.random() * 359, 0, "°", graficoDirecao, hora);
+  mostrar("chuva", Math.random() * 10, 1, " mm", graficoChuva, hora);
+
+  document.getElementById("data").textContent = agora.toLocaleString("pt-BR");
 }
 
-function atualizarVento() {
-  let intensidade = 0 + Math.random() * 10;
-  let direcao = Math.floor(Math.random() * 360);
-
-  const campoIntensidade = document.getElementById("int_vento");
-  const campoDirecao = document.getElementById("dir_vento");
-
-  campoIntensidade.textContent = intensidade.toFixed(1) + " m/s";
-  campoDirecao.textContent = direcao.toFixed(0) + "°";
-}
-
-function atualizarChuva() {
-    let chuva = Math.random() * 10;
-
-    const campoChuva = document.getElementById("chuva");
-    campoChuva.textContent = chuva.toFixed(1) + " mm";
-}
-
-function atualizarData() {
-  let data = new Date();
-  let dataFormatada = data.toLocaleString();
-
-  const campo = document.getElementById("data");
-  campo.textContent = dataFormatada;
-}
-
-atualizarTemperatura();
-setInterval(atualizarTemperatura, INTERVALO);
-
-atualizarPressao();
-setInterval(atualizarPressao, INTERVALO);
-
-atualizarUmidade();
-setInterval(atualizarUmidade, INTERVALO);
-
-atualizarVento();
-setInterval(atualizarVento, INTERVALO);
-
-atualizarChuva();
-setInterval(atualizarChuva, INTERVALO);
-
-atualizarData();
-setInterval(atualizarData, INTERVALO);
+atualizarTudo();
+setInterval(atualizarTudo, INTERVALO);
